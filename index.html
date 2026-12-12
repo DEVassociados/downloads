@@ -2747,6 +2747,17 @@ html[data-theme="dark"] #downloads{background:var(--cream)}
   .dl-card__track span{transition:none}
 }
 </style>
+<style id="dl-fix">
+/* Botão de download com altura fixa: não pode crescer ao clicar */
+.dl-app__foot .dl-dl{
+  height:52px;min-height:52px;max-height:52px;width:auto;max-width:100%;
+  padding:0 22px;line-height:1;overflow:hidden;contain:paint;flex:0 0 auto;
+  align-items:center;justify-content:center;
+}
+.dl-app__foot .dl-dl span{display:inline-block;line-height:1;white-space:nowrap}
+.dl-app__foot .dl-dl svg{width:16px;height:16px;flex:0 0 16px}
+.dl-dl .dl-ripple,.dl-dl__bar{display:none!important}
+</style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -3683,7 +3694,6 @@ document.addEventListener('DOMContentLoaded',function(){
   function startDownload(app, btn, ev) {
     if (btn.getAttribute('data-state') && btn.getAttribute('data-state') !== 'idle') return;
     btn.setAttribute('data-state', 'loading');
-    ripple(btn, ev);
     var label = btn.querySelector('span');
     label.textContent = 'Iniciando…';
 
